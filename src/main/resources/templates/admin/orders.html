@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><title>Đơn hàng</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+</head>
+<body>
+<div class="d-flex">
+    <div class="bg-dark text-white p-3" style="min-width:230px;min-height:100vh;">
+        <h5 class="fw-bold text-success mb-4"><i class="bi bi-trophy-fill me-2"></i>SportShop Admin</h5>
+        <ul class="nav flex-column gap-1">
+            <li><a th:href="@{/admin}" class="nav-link text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+            <li><a th:href="@{/admin/products}" class="nav-link text-white"><i class="bi bi-box me-2"></i>Sản phẩm</a></li>
+            <li><a th:href="@{/admin/categories}" class="nav-link text-white"><i class="bi bi-grid me-2"></i>Danh mục</a></li>
+            <li><a th:href="@{/admin/orders}" class="nav-link text-success fw-bold"><i class="bi bi-bag me-2"></i>Đơn hàng</a></li>
+        </ul>
+    </div>
+    <div class="flex-grow-1 p-4">
+        <h4 class="fw-bold mb-4">Quản lý đơn hàng</h4>
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr><th>#</th><th>Khách hàng</th><th>SĐT</th><th>Địa chỉ</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày đặt</th><th>Cập nhật</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="o : ${orders}">
+                            <td th:text="${o.id}"></td>
+                            <td th:text="${o.user?.fullName}" class="fw-semibold"></td>
+                            <td th:text="${o.phone}"></td>
+                            <td th:text="${o.shippingAddress}" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></td>
+                            <td class="text-danger fw-bold"
+                                th:text="${#numbers.formatDecimal(o.total, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></td>
+                            <td>
+                                <span th:switch="${o.status.name()}">
+                                    <span th:case="'PENDING'" class="badge bg-warning text-dark">Chờ xác nhận</span>
+                                    <span th:case="'CONFIRMED'" class="badge bg-info">Đã xác nhận</span>
+                                    <span th:case="'SHIPPING'" class="badge bg-primary">Đang giao</span>
+                                    <span th:case="'DONE'" class="badge bg-success">Hoàn thành</span>
+                                    <span th:case="'CANCELLED'" class="badge bg-danger">Đã hủy</span>
+                                </span>
+                            </td>
+                            <td th:text="${#temporals.format(o.createdAt, 'dd/MM/yyyy')}"></td>
+                            <td>
+                                <form th:action="@{/admin/orders/status/{id}(id=${o.id})}" method="post" class="d-flex gap-1">
+                                    <select name="status" class="form-select form-select-sm" style="width:130px;">
+                                        <option value="PENDING" th:selected="${o.status.name() == 'PENDING'}">Chờ xác nhận</option>
+                                        <option value="CONFIRMED" th:selected="${o.status.name() == 'CONFIRMED'}">Đã xác nhận</option>
+                                        <option value="SHIPPING" th:selected="${o.status.name() == 'SHIPPING'}">Đang giao</option>
+                                        <option value="DONE" th:selected="${o.status.name() == 'DONE'}">Hoàn thành</option>
+                                        <option value="CANCELLED" th:selected="${o.status.name() == 'CANCELLED'}">Đã hủy</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-success"><i class="bi bi-check"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::main}, 'Đơn hàng - SportShop')}">
+<body>
+<main th:fragment="content">
+    <div class="container py-5">
+        <h3 class="fw-bold mb-4"><i class="bi bi-bag me-2"></i>Lịch sử đơn hàng</h3>
+        <div class="alert alert-success" th:if="${param.success}">
+            <i class="bi bi-check-circle me-2"></i>Đặt hàng thành công! Chúng tôi sẽ liên hệ xác nhận sớm.
+        </div>
+        <div th:if="${orders.isEmpty()}" class="text-center py-5 text-muted">
+            <i class="bi bi-bag-x fs-1 d-block mb-3"></i>
+            <p>Bạn chưa có đơn hàng nào.</p>
+            <a th:href="@{/products}" class="btn btn-success">Mua sắm ngay</a>
+        </div>
+        <div class="card border-0 shadow-sm" th:if="${!orders.isEmpty()}">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Ngày đặt</th>
+                            <th>Địa chỉ</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="o : ${orders}">
+                            <td th:text="${o.id}"></td>
+                            <td th:text="${#temporals.format(o.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td th:text="${o.shippingAddress}"></td>
+                            <td class="text-danger fw-bold"
+                                th:text="${#numbers.formatDecimal(o.total, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></td>
+                            <td>
+                                <span th:switch="${o.status.name()}">
+                                    <span th:case="'PENDING'" class="badge bg-warning text-dark">Chờ xác nhận</span>
+                                    <span th:case="'CONFIRMED'" class="badge bg-info">Đã xác nhận</span>
+                                    <span th:case="'SHIPPING'" class="badge bg-primary">Đang giao</span>
+                                    <span th:case="'DONE'" class="badge bg-success">Hoàn thành</span>
+                                    <span th:case="'CANCELLED'" class="badge bg-danger">Đã hủy</span>
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><title>Danh mục</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+</head>
+<body>
+<div class="d-flex">
+    <div class="bg-dark text-white p-3" style="min-width:230px;min-height:100vh;">
+        <h5 class="fw-bold text-success mb-4"><i class="bi bi-trophy-fill me-2"></i>SportShop Admin</h5>
+        <ul class="nav flex-column gap-1">
+            <li><a th:href="@{/admin}" class="nav-link text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+            <li><a th:href="@{/admin/products}" class="nav-link text-white"><i class="bi bi-box me-2"></i>Sản phẩm</a></li>
+            <li><a th:href="@{/admin/categories}" class="nav-link text-success fw-bold"><i class="bi bi-grid me-2"></i>Danh mục</a></li>
+            <li><a th:href="@{/admin/orders}" class="nav-link text-white"><i class="bi bi-bag me-2"></i>Đơn hàng</a></li>
+        </ul>
+    </div>
+    <div class="flex-grow-1 p-4">
+        <h4 class="fw-bold mb-4">Quản lý danh mục</h4>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-success text-white fw-bold">Thêm danh mục mới</div>
+                    <div class="card-body">
+                        <form th:action="@{/admin/categories/save}" method="post">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Tên danh mục *</label>
+                                <input type="text" name="name" class="form-control" required placeholder="VD: Giày thể thao"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Slug *</label>
+                                <input type="text" name="slug" class="form-control" required placeholder="VD: giay-the-thao"/>
+                            </div>
+                            <button class="btn btn-success w-100">
+                                <i class="bi bi-plus-circle me-2"></i>Thêm danh mục
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr><th>#</th><th>Tên danh mục</th><th>Slug</th><th>Thao tác</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="cat : ${categories}">
+                                    <td th:text="${cat.id}"></td>
+                                    <td class="fw-semibold" th:text="${cat.name}"></td>
+                                    <td><code th:text="${cat.slug}"></code></td>
+                                    <td>
+                                        <form th:action="@{/admin/categories/delete/{id}(id=${cat.id})}" method="post"
+                                              onsubmit="return confirm('Xóa danh mục này?')">
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

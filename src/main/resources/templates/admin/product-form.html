@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><title>Form sản phẩm</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+</head>
+<body class="bg-light">
+<div class="d-flex">
+    <div class="bg-dark text-white p-3" style="min-width:230px;min-height:100vh;">
+        <h5 class="fw-bold text-success mb-4"><i class="bi bi-trophy-fill me-2"></i>SportShop Admin</h5>
+        <ul class="nav flex-column gap-1">
+            <li><a th:href="@{/admin}" class="nav-link text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+            <li><a th:href="@{/admin/products}" class="nav-link text-success fw-bold"><i class="bi bi-box me-2"></i>Sản phẩm</a></li>
+            <li><a th:href="@{/admin/categories}" class="nav-link text-white"><i class="bi bi-grid me-2"></i>Danh mục</a></li>
+            <li><a th:href="@{/admin/orders}" class="nav-link text-white"><i class="bi bi-bag me-2"></i>Đơn hàng</a></li>
+        </ul>
+    </div>
+    <div class="flex-grow-1 p-4">
+        <h4 class="fw-bold mb-4" th:text="${product != null ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới'}"></h4>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form th:action="${product != null ? '/admin/products/update/' + product.id : '/admin/products/save'}"
+                      method="post" enctype="multipart/form-data">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Tên sản phẩm *</label>
+                            <input type="text" name="name" class="form-control" required th:value="${product?.name}"/>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Thương hiệu</label>
+                            <input type="text" name="brand" class="form-control" th:value="${product?.brand}" placeholder="Nike, Adidas..."/>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Giá (₫) *</label>
+                            <input type="number" name="price" class="form-control" required th:value="${product?.price}" min="0"/>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Tồn kho *</label>
+                            <input type="number" name="stock" class="form-control" required th:value="${product?.stock}" min="0"/>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Size</label>
+                            <input type="text" name="size" class="form-control" th:value="${product?.size}" placeholder="S, M, L, XL..."/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Danh mục *</label>
+                            <select name="categoryId" class="form-select" required>
+                                <option value="">-- Chọn danh mục --</option>
+                                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"
+                                        th:selected="${product?.category?.id == cat.id}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-6" th:if="${product == null}">
+                            <label class="form-label fw-semibold">Ảnh sản phẩm</label>
+                            <input type="file" name="imageFile" class="form-control" accept="image/*"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Mô tả</label>
+                            <textarea name="description" class="form-control" rows="4" th:text="${product?.description}"></textarea>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-success px-4" type="submit">
+                            <i class="bi bi-save me-2"></i>Lưu sản phẩm
+                        </button>
+                        <a th:href="@{/admin/products}" class="btn btn-outline-secondary">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

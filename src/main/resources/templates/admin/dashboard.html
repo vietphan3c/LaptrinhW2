@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Admin - SportShop</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="admin-sidebar bg-dark text-white p-3" style="min-width:230px;min-height:100vh;">
+        <h5 class="fw-bold text-success mb-4"><i class="bi bi-trophy-fill me-2"></i>SportShop Admin</h5>
+        <ul class="nav flex-column gap-1">
+            <li><a th:href="@{/admin}" class="nav-link text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+            <li><a th:href="@{/admin/products}" class="nav-link text-white"><i class="bi bi-box me-2"></i>Sản phẩm</a></li>
+            <li><a th:href="@{/admin/categories}" class="nav-link text-white"><i class="bi bi-grid me-2"></i>Danh mục</a></li>
+            <li><a th:href="@{/admin/orders}" class="nav-link text-white"><i class="bi bi-bag me-2"></i>Đơn hàng</a></li>
+            <li class="mt-3"><a th:href="@{/}" class="nav-link text-secondary"><i class="bi bi-arrow-left me-2"></i>Về trang chủ</a></li>
+        </ul>
+    </div>
+    <!-- Main -->
+    <div class="flex-grow-1 p-4">
+        <h4 class="fw-bold mb-4">Dashboard</h4>
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center p-4 bg-success text-white">
+                    <i class="bi bi-box fs-1 mb-2"></i>
+                    <h2 class="fw-bold" th:text="${totalProducts}">0</h2>
+                    <p class="mb-0">Sản phẩm</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center p-4 bg-primary text-white">
+                    <i class="bi bi-bag fs-1 mb-2"></i>
+                    <h2 class="fw-bold" th:text="${totalOrders}">0</h2>
+                    <p class="mb-0">Đơn hàng</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center p-4 bg-warning text-dark">
+                    <i class="bi bi-grid fs-1 mb-2"></i>
+                    <h2 class="fw-bold" th:text="${totalCategories}">0</h2>
+                    <p class="mb-0">Danh mục</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="fw-bold mb-3">Đơn hàng gần đây</h5>
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr><th>#</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày đặt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="o : ${recentOrders}">
+                            <td th:text="${o.id}"></td>
+                            <td th:text="${o.user?.fullName}"></td>
+                            <td class="text-danger fw-bold"
+                                th:text="${#numbers.formatDecimal(o.total, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></td>
+                            <td>
+                                <span th:switch="${o.status.name()}">
+                                    <span th:case="'PENDING'" class="badge bg-warning text-dark">Chờ xác nhận</span>
+                                    <span th:case="'CONFIRMED'" class="badge bg-info">Đã xác nhận</span>
+                                    <span th:case="'SHIPPING'" class="badge bg-primary">Đang giao</span>
+                                    <span th:case="'DONE'" class="badge bg-success">Hoàn thành</span>
+                                    <span th:case="'CANCELLED'" class="badge bg-danger">Đã hủy</span>
+                                </span>
+                            </td>
+                            <td th:text="${#temporals.format(o.createdAt, 'dd/MM/yyyy')}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

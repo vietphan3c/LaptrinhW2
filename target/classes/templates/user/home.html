@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(~{::main}, 'Trang chủ - SportShop')}">
+
+<main>
+
+    <!-- HERO BANNER -->
+    <section class="hero-section text-white d-flex align-items-center">
+        <div class="container text-center py-5">
+            <h1 class="display-4 fw-bold mb-3">🏆 SportShop</h1>
+            <p class="lead mb-4">Dụng cụ thể thao chất lượng cao — Giá tốt nhất thị trường</p>
+            <a th:href="@{/products}" class="btn btn-warning btn-lg px-5 fw-bold">
+                <i class="bi bi-bag-fill me-2"></i>Mua sắm ngay
+            </a>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4">Danh mục sản phẩm</h2>
+            <div class="row g-3 justify-content-center">
+                <div class="col-6 col-md-3 col-lg-2" th:each="cat : ${categories}">
+                    <a th:href="@{/products(categoryId=${cat.id})}" class="text-decoration-none">
+                        <div class="card text-center border-0 shadow-sm category-card h-100 p-3">
+                            <div class="fs-1 mb-2">🏅</div>
+                            <div class="fw-semibold text-dark" th:text="${cat.name}"></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST PRODUCTS -->
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Sản phẩm mới nhất</h2>
+                <a th:href="@{/products}" class="btn btn-outline-success">Xem tất cả</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-3" th:each="p : ${products}">
+                    <div class="card product-card h-100 border-0 shadow-sm">
+                        <div class="product-img-wrap">
+                            <img th:src="${p.image != null ? p.image : '/images/default.png'}"
+                                class="card-img-top product-img" th:alt="${p.name}" />
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-success-subtle text-success mb-1 small"
+                                th:text="${p.category?.name}"></span>
+                            <h6 class="card-title" th:text="${p.name}"></h6>
+                            <p class="text-danger fw-bold mt-auto mb-2"
+                                th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></p>
+                            <div class="d-grid gap-1">
+                                <a th:href="@{/products/{id}(id=${p.id})}" class="btn btn-outline-success btn-sm">
+                                    <i class="bi bi-eye me-1"></i>Xem chi tiết
+                                </a>
+                                <form th:action="@{/cart/add}" method="post">
+                                    <input type="hidden" name="productId" th:value="${p.id}" />
+                                    <button class="btn btn-success btn-sm w-100">
+                                        <i class="bi bi-cart-plus me-1"></i>Thêm giỏ hàng
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+</html>
