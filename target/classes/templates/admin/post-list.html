@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Bài viết</title>
+    <link rel="stylesheet" th:href="@{/css,js,images/admin.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Quản lý Bài viết</h2>
+        <a th:href="@{/admin/posts/add}" class="btn btn-primary">+ Thêm bài viết</a>
+    </div>
+
+    <!-- Flash messages -->
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Thumbnail</th>
+                <th>Tiêu đề</th>
+                <th>Danh mục</th>
+                <th>Ngày đăng</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="post, stat : ${posts}">
+                <td th:text="${stat.index + 1}"></td>
+                <td>
+                    <img th:if="${post.thumbnailUrl != null}"
+                         th:src="@{${post.thumbnailUrl}}"
+                         alt="thumbnail"
+                         style="width:80px; height:55px; object-fit:cover; border-radius:4px;">
+                    <span th:unless="${post.thumbnailUrl != null}" class="text-muted">Chưa có</span>
+                </td>
+                <td>
+                    <span th:text="${#strings.abbreviate(post.title, 60)}"></span>
+                </td>
+                <td>
+                    <span class="badge bg-info text-dark" th:text="${post.category}"></span>
+                </td>
+                <td th:text="${#temporals.format(post.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                <td>
+                    <a th:href="@{/admin/posts/edit/{id}(id=${post.id})}"
+                       class="btn btn-sm btn-warning">Sửa</a>
+                    <a th:href="@{/admin/posts/delete/{id}(id=${post.id})}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Xóa bài viết này?')">Xóa</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(posts)}">
+                <td colspan="6" class="text-center text-muted">Chưa có bài viết nào.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

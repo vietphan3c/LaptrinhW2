@@ -71,12 +71,17 @@ public class AdminController {
                                  @RequestParam String description, @RequestParam BigDecimal price,
                                  @RequestParam Integer stock, @RequestParam String brand,
                                  @RequestParam Long categoryId, @RequestParam(required = false) String size) {
-        productService.findById(id).ifPresent(p -> {
-            p.setName(name); p.setDescription(description); p.setPrice(price);
-            p.setStock(stock); p.setBrand(brand); p.setSize(size);
-            p.setCategory(categoryService.findById(categoryId).orElse(null));
-            productService.save(p);
-        });
+        Product product = productService.findById(id).orElse(null);
+        if (product != null) {
+            product.setName(name);
+            product.setDescription(description);
+            product.setPrice(price);
+            product.setStock(stock);
+            product.setBrand(brand);
+            product.setSize(size);
+            product.setCategory(categoryService.findById(categoryId).orElse(null));
+            productService.save(product);
+        }
         return "redirect:/admin/products";
     }
 

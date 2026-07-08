@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thương hiệu</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .brand-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .brand-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        }
+        .brand-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+        .brand-placeholder {
+            width: 100px;
+            height: 100px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 2rem;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+<!-- Dùng lại navbar/header user của bạn -->
+
+<div class="container py-5">
+    <h2 class="mb-4 fw-bold">Thương hiệu</h2>
+
+    <div class="row g-4">
+        <div class="col-6 col-md-3 col-lg-2" th:each="brand : ${brands}">
+            <!-- Link tới trang sản phẩm lọc theo brand nếu bạn có route đó -->
+            <a th:href="@{/products(brand=${brand.name})}" class="text-decoration-none text-dark">
+                <div class="brand-card">
+                    <img th:if="${brand.logoUrl != null}"
+                         th:src="@{${brand.logoUrl}}"
+                         th:alt="${brand.name}"
+                         class="brand-logo">
+                    <div th:unless="${brand.logoUrl != null}" class="brand-placeholder">
+                        <span th:text="${#strings.substring(brand.name, 0, 1)}"></span>
+                    </div>
+                    <div class="fw-semibold" th:text="${brand.name}"></div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12" th:if="${#lists.isEmpty(brands)}">
+            <p class="text-center text-muted">Chưa có thương hiệu nào.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

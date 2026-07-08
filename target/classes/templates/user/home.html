@@ -4,25 +4,87 @@
 
 <main>
 
-    <!-- HERO BANNER -->
-    <section class="hero-section text-white d-flex align-items-center">
-        <div class="container text-center py-5">
-            <h1 class="display-4 fw-bold mb-3">🏆 SportShop</h1>
-            <p class="lead mb-4">Dụng cụ thể thao chất lượng cao — Giá tốt nhất thị trường</p>
-            <a th:href="@{/products}" class="btn btn-warning btn-lg px-5 fw-bold">
-                <i class="bi bi-bag-fill me-2"></i>Mua sắm ngay
-            </a>
+    <!-- ================= HERO BANNER (carousel động, tự chạy) ================= -->
+    <section>
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+
+            <!-- Chấm chỉ thị slide hiện tại -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+
+                <!-- Slide 1: Giới thiệu shop -->
+                <div class="carousel-item active">
+                    <div class="hero-slide hero-slide-brand d-flex align-items-center text-white">
+                        <div class="container text-center py-5">
+                            <h1 class="display-4 fw-bold mb-3">🏆 SportShop</h1>
+                            <p class="lead mb-4">
+                                Dụng cụ thể thao chất lượng cao — Giá tốt nhất thị trường
+                            </p>
+                            <a th:href="@{/products}" class="btn btn-warning btn-lg fw-bold px-5">
+                                <i class="bi bi-bag-fill me-2"></i>Mua sắm ngay
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Khuyến mãi -->
+                <div class="carousel-item">
+                    <div class="hero-slide hero-slide-sale d-flex align-items-center text-white">
+                        <div class="container text-center py-5">
+                            <h1 class="display-4 fw-bold mb-3">🔥 Giảm giá đến 30%</h1>
+                            <p class="lead mb-4">
+                                Áp dụng cho toàn bộ giày và quần áo thể thao chính hãng
+                            </p>
+                            <a th:href="@{/products}" class="btn btn-light btn-lg fw-bold px-5">
+                                <i class="bi bi-lightning-fill me-2"></i>Xem ưu đãi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Tin tức / bộ sưu tập mới -->
+                <div class="carousel-item">
+                    <div class="hero-slide hero-slide-new d-flex align-items-center text-white">
+                        <div class="container text-center py-5">
+                            <h1 class="display-4 fw-bold mb-3">🆕 Bộ sưu tập mới</h1>
+                            <p class="lead mb-4">
+                                Áo đấu bóng đá mùa giải mới đã có mặt tại SportShop
+                            </p>
+                            <a th:href="@{/posts}" class="btn btn-outline-light btn-lg fw-bold px-5">
+                                <i class="bi bi-newspaper me-2"></i>Khám phá ngay
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Trước</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Tiếp</span>
+            </button>
         </div>
     </section>
 
-    <!-- CATEGORIES -->
+    <!-- ================= CATEGORIES ================= -->
     <section class="py-5 bg-light">
         <div class="container">
             <h2 class="text-center fw-bold mb-4">Danh mục sản phẩm</h2>
+
             <div class="row g-3 justify-content-center">
                 <div class="col-6 col-md-3 col-lg-2" th:each="cat : ${categories}">
                     <a th:href="@{/products(categoryId=${cat.id})}" class="text-decoration-none">
-                        <div class="card text-center border-0 shadow-sm category-card h-100 p-3">
+                        <div class="card h-100 text-center border-0 shadow-sm p-3 category-card">
                             <div class="fs-1 mb-2">🏅</div>
                             <div class="fw-semibold text-dark" th:text="${cat.name}"></div>
                         </div>
@@ -32,41 +94,91 @@
         </div>
     </section>
 
-    <!-- LATEST PRODUCTS -->
+    <!-- ================= BRANDS ================= -->
     <section class="py-5">
         <div class="container">
+            <h2 class="fw-bold mb-4 text-center">Thương hiệu</h2>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-6 col-md-3 col-lg-2 text-center" th:each="b : ${brands}">
+                    <img th:src="@{${b.logoUrl}}" class="img-fluid mb-2" alt="Brand logo">
+                    <p class="fw-semibold mb-0" th:text="${b.name}"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= POSTS ================= -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="fw-bold mb-4 text-center">Tin mới</h2>
+
+            <div class="row g-4">
+                <div class="col-md-4" th:each="p : ${posts}">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title" th:text="${p.title}"></h5>
+                            <p class="card-text text-muted post-summary" th:text="${p.summary != null and !#strings.isEmpty(p.summary)}
+                                         ? ${p.summary}
+                                         : ${#strings.abbreviate(p.content, 120)}">
+                            </p>
+                            <a th:href="@{/posts/{id}(id=${p.id})}" class="btn btn-outline-primary btn-sm mt-auto">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LATEST PRODUCTS ================= -->
+    <section class="py-5">
+        <div class="container">
+
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="fw-bold mb-0">Sản phẩm mới nhất</h2>
-                <a th:href="@{/products}" class="btn btn-outline-success">Xem tất cả</a>
+                <a th:href="@{/products}" class="btn btn-outline-success">
+                    Xem tất cả
+                </a>
             </div>
+
             <div class="row g-4">
                 <div class="col-6 col-md-4 col-lg-3" th:each="p : ${products}">
-                    <div class="card product-card h-100 border-0 shadow-sm">
+                    <div class="card h-100 border-0 shadow-sm product-card">
+
                         <div class="product-img-wrap">
-                            <img th:src="${p.image != null ? p.image : '/images/default.png'}"
-                                class="card-img-top product-img" th:alt="${p.name}" />
+                            <img class="card-img-top product-img"
+                                th:src="${p.image != null ? p.image : '/images/default.png'}" th:alt="${p.name}">
                         </div>
+
                         <div class="card-body d-flex flex-column">
                             <span class="badge bg-success-subtle text-success mb-1 small"
                                 th:text="${p.category?.name}"></span>
+
                             <h6 class="card-title" th:text="${p.name}"></h6>
+
                             <p class="text-danger fw-bold mt-auto mb-2"
-                                th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></p>
+                                th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'"></p>
+
                             <div class="d-grid gap-1">
                                 <a th:href="@{/products/{id}(id=${p.id})}" class="btn btn-outline-success btn-sm">
                                     <i class="bi bi-eye me-1"></i>Xem chi tiết
                                 </a>
+
                                 <form th:action="@{/cart/add}" method="post">
-                                    <input type="hidden" name="productId" th:value="${p.id}" />
-                                    <button class="btn btn-success btn-sm w-100">
+                                    <input type="hidden" name="productId" th:value="${p.id}">
+                                    <button type="submit" class="btn btn-success btn-sm w-100">
                                         <i class="bi bi-cart-plus me-1"></i>Thêm giỏ hàng
                                     </button>
                                 </form>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
+
         </div>
     </section>
 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${brand.id != null} ? 'Sửa Brand' : 'Thêm Brand'">Brand Form</title>
+    <link rel="stylesheet" th:href="@{/css,js,images/admin.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4" style="max-width: 600px;">
+    <h2 th:text="${brand.id != null} ? 'Sửa Brand' : 'Thêm Brand'"></h2>
+
+    <form th:action="${brand.id != null} ? @{/admin/brands/edit/{id}(id=${brand.id})} : @{/admin/brands/add}"
+          method="post"
+          enctype="multipart/form-data">
+
+        <!-- Tên Brand -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Tên Brand <span class="text-danger">*</span></label>
+            <input type="text" name="name" class="form-control"
+                   th:value="${brand.name}" required placeholder="VD: Nike, Adidas...">
+        </div>
+
+        <!-- Logo hiện tại (khi edit) -->
+        <div class="mb-2" th:if="${brand.logoUrl != null}">
+            <label class="form-label">Logo hiện tại:</label><br>
+            <img th:src="@{${brand.logoUrl}}" alt="logo" style="width:80px; height:80px; object-fit:contain; border:1px solid #ddd; padding:4px;">
+        </div>
+
+        <!-- Upload logo mới -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">
+                <span th:text="${brand.logoUrl != null} ? 'Thay logo mới (tuỳ chọn)' : 'Logo Brand'"></span>
+            </label>
+            <input type="file" name="logoFile" class="form-control" accept="image/*"
+                   id="logoInput" onchange="previewLogo(this)">
+            <img id="logoPreview" src="#" alt="preview"
+                 style="display:none; width:80px; height:80px; object-fit:contain; margin-top:8px; border:1px solid #ddd; padding:4px;">
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Lưu Brand</button>
+            <a th:href="@{/admin/brands}" class="btn btn-secondary">Hủy</a>
+        </div>
+    </form>
+</div>
+
+<script>
+function previewLogo(input) {
+    const preview = document.getElementById('logoPreview');
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+</body>
+</html>
